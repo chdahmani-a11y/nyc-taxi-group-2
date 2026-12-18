@@ -181,7 +181,13 @@ New features were created to support analysis:
 
 
 \---
+Task 1 · Load and clean
 
+Rows before cleaning:
+9,554,778
+
+Rows after cleaning:
+9,210,908
 
 
 \# Task 2 - Data Selection, Filtering and Sorting

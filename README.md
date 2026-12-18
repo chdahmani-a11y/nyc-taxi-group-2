@@ -1,0 +1,474 @@
+\# NYC Taxi Big Data Analysis - Group 2
+
+
+
+\## Project Overview
+
+
+
+This project focuses on analyzing New York City Yellow Taxi trip data using Big Data technologies, mainly Apache Spark and PySpark.
+
+
+
+The objective is to process a large-scale dataset and apply Big Data techniques including data loading, cleaning, transformation, filtering, sorting, and aggregation to extract meaningful insights about taxi trips, revenues, payment methods, and trip patterns.
+
+
+
+The project uses NYC Yellow Taxi data from:
+
+
+
+\- January 2024
+
+\- February 2024
+
+\- March 2024
+
+
+
+\---
+
+
+
+\# Technologies Used
+
+
+
+\- Python
+
+\- Apache Spark
+
+\- PySpark
+
+\- Jupyter Notebook
+
+\- Parquet files
+
+\- Git and GitHub
+
+
+
+\---
+
+
+
+\# Dataset Description
+
+
+
+The project uses NYC Yellow Taxi trip records.
+
+
+
+Initial datasets:
+
+
+
+| Month | Number of trips |
+
+|------|----------------:|
+
+| January 2024 | 2,964,624 |
+
+| February 2024 | 3,007,526 |
+
+| March 2024 | 3,582,628 |
+
+
+
+After combining the three datasets:
+
+
+
+\*\*Total initial records: 9,554,778 trips\*\*
+
+
+
+\---
+
+
+
+\# Task 1 - Data Loading and Cleaning
+
+
+
+\## Data Loading
+
+
+
+The three monthly Parquet files were loaded using PySpark and combined into one DataFrame.
+
+
+
+The dataset schema was analyzed to identify:
+
+
+
+\- Trip timestamps
+
+\- Trip distance
+
+\- Pickup and dropoff locations
+
+\- Payment information
+
+\- Fare details
+
+
+
+\---
+
+
+
+\## Data Cleaning
+
+
+
+Invalid records were removed using the following conditions:
+
+
+
+\- trip\_distance <= 0
+
+\- fare\_amount <= 0
+
+\- total\_amount <= 0
+
+\- Dropoff datetime before pickup datetime
+
+
+
+Cleaning results:
+
+
+
+| Step | Number of records |
+
+|------|------------------:|
+
+| Initial dataset | 9,554,778 |
+
+| Invalid trips removed | 343,870 |
+
+| Final cleaned dataset | 9,210,908 |
+
+
+
+Approximately 3.6% of the data was removed during the cleaning process.
+
+
+
+\---
+
+
+
+\## Feature Engineering
+
+
+
+New features were created to support analysis:
+
+
+
+\- trip\_duration\_min : duration of the trip in minutes
+
+\- pickup\_hour : pickup hour
+
+\- pickup\_day : day of the week
+
+\- pickup\_month : month
+
+
+
+\---
+
+
+
+\# Task 2 - Data Selection, Filtering and Sorting
+
+
+
+\## Data Selection
+
+
+
+Important columns were selected:
+
+
+
+\- tpep\_pickup\_datetime
+
+\- tpep\_dropoff\_datetime
+
+\- PULocationID
+
+\- DOLocationID
+
+\- trip\_distance
+
+\- trip\_duration\_min
+
+\- total\_amount
+
+\- payment\_type
+
+
+
+\---
+
+
+
+\## Data Filtering
+
+
+
+\### Long Trips
+
+
+
+Condition:
+
+
+
+trip\_distance > 10 miles
+
+
+
+Result:
+
+
+
+\*\*703,451 trips\*\*
+
+
+
+Approximately 7.6% of the cleaned dataset.
+
+
+
+\---
+
+
+
+\### High Revenue Trips
+
+
+
+Condition:
+
+
+
+total\_amount > 100$
+
+
+
+Result:
+
+
+
+\*\*117,673 trips\*\*
+
+
+
+Approximately 1.28% of the cleaned dataset.
+
+
+
+\---
+
+
+
+\## Data Sorting
+
+
+
+Trips were sorted by:
+
+
+
+total\_amount descending
+
+
+
+to identify the highest revenue trips.
+
+
+
+Some extreme values were detected as possible outliers.
+
+
+
+\---
+
+
+
+\# Task 3 - GroupBy and Aggregation
+
+
+
+Several aggregation analyses were performed using PySpark.
+
+
+
+\---
+
+
+
+\## Payment Analysis
+
+
+
+The dataset was grouped by payment\_type.
+
+
+
+Main observation:
+
+
+
+Payment type 1 is the dominant payment method.
+
+
+
+Results:
+
+
+
+\- Number of trips: 7,196,329
+
+\- Approximately 78% of all trips
+
+
+
+The analysis also calculated average amount and total revenue for each payment type.
+
+
+
+\---
+
+
+
+\## Pickup Zone Analysis
+
+
+
+Trips were grouped by:
+
+
+
+PULocationID
+
+
+
+to identify the most active pickup zones.
+
+
+
+The following metrics were calculated:
+
+
+
+\- Number of trips per zone
+
+\- Total revenue per zone
+
+
+
+The most active pickup zone was:
+
+
+
+PULocationID = 161
+
+
+
+with:
+
+
+
+442,026 trips
+
+
+
+\---
+
+
+
+\## Hourly Analysis
+
+
+
+Trips were analyzed according to pickup hour.
+
+
+
+The busiest hours were:
+
+
+
+| Hour | Number of trips |
+
+|------|----------------:|
+
+| 18:00 | 666,969 |
+
+| 17:00 | 632,738 |
+
+| 19:00 | 591,932 |
+
+
+
+The highest taxi activity occurs during the evening peak period.
+
+
+
+\---
+
+
+
+\# Conclusion
+
+
+
+Using PySpark, more than 9 million NYC taxi trips were successfully processed and analyzed.
+
+
+
+The completed tasks include:
+
+
+
+\- Data loading
+
+\- Data cleaning
+
+\- Feature engineering
+
+\- Data selection
+
+\- Data filtering
+
+\- Data sorting
+
+\- GroupBy aggregation analysis
+
+
+
+The remaining tasks will be completed by other members of Group 2.
+
+
+
+\---
+
+
+
+\# Team
+
+
+
+NYC Taxi Big Data Project - Group 2
+
+
+
+Members will continue the remaining tasks and complete the final project.
+

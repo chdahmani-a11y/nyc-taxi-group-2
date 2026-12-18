@@ -181,14 +181,11 @@ New features were created to support analysis:
 
 
 \---
-Task 1 · Load and clean
 
-Rows before cleaning:
-9,554,778
-
-Rows after cleaning:
-9,210,908
-
+| Question | Answer |
+|----------|--------|
+| Rows before cleaning | **9,554,778** |
+| Rows after cleaning | **9,210,908** |
 
 \# Task 2 - Data Selection, Filtering and Sorting
 
@@ -318,6 +315,15 @@ Some extreme values were detected as possible outliers.
 |97.50|353.70|450.20|1|3|
 |97.30|400.00|498.26|1|1|
 |97.22|586.10|610.67|1|2|
+
+| Question | Answer |
+|---|---:|
+| Trips with more than 4 passengers | 162,716 |
+| Trips paid in cash (`payment_type` = 2) | 1,277,045 |
+| Trips with a tip of more than 20 dollars | 52,794 |
+
+
+
 
 
 
@@ -478,6 +484,32 @@ The remaining tasks will be completed by other members of Group 2.
 
 
 \---
+
+| Payment Type | Trips | Average Fare | Average Tip |
+|-------------:|------:|-------------:|------------:|
+|0|628,996|19.64|1.07|
+|1|7,196,270|18.63|4.20|
+|2|1,277,045|18.68|1.94|
+|3|33,769|17.75|0.01|
+|4|74,587|20.29|0.02|
+
+
+| Pickup Day | Trips | Average Duration (minutes) |
+|------------:|------:|---------------------------:|
+|1|1,168,081|15.29|
+|2|1,093,406|16.20|
+|3|1,255,302|16.36|
+|4|1,381,675|16.76|
+|5|1,491,462|17.16|
+|6|1,386,035|16.56|
+|7|1,434,706|15.38|
+
+Question
+Why is the average tip of cash trips close to 0?
+
+Answer
+
+Most cash tips are not recorded electronically because they are given directly to the driver. As a result, the dataset records very low tip amounts for cash payments, while tips paid by credit card are automatically stored.
 
 
 

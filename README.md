@@ -1,9 +1,9 @@
-# NYC Taxi Trip Time · Group 2
+# NYC Taxi Trip Time · Pro 2
 
 
 
 
-### Phase A: main findings (Tasks 1-7)
+### Phase A: main findings (Tasks 1-3)
 
 #### Task 1 · Load and clean
 

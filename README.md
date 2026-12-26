@@ -68,3 +68,79 @@ Per day of the week (1 = Sunday, ..., 7 = Saturday):
 | Why is the average tip of cash trips close to 0? | The tip amount is recorded by the card payment system. When a passenger pays in cash, the tip is given by hand to the driver and the taxi meter does not record it, so `tip_amount` is almost always 0 for cash trips (average 0.0017 dollar). The real cash tips are not in the data. |
 
 **Reading of the results:** Thursday is the busiest day and has the longest trips on average (16.5 min), while Sunday has the shortest trips (14.4 min). Working days have longer trips than the weekend, which suggests more traffic during the week.
+### Phase B: advanced analysis (Tasks 4-6)
+
+#### Task 4 · Join tables
+
+The taxi trip dataset was joined with the taxi zone lookup table using `PULocationID` and `LocationID` to identify pickup boroughs and zones.
+
+Average trip duration and distance by pickup borough:
+
+| Borough | nb_trips | avg_duration_min | avg_distance |
+|---|---:|---:|---:|
+| Manhattan | 8,359,677 | 13.53 | 2.36 |
+| Queens | 798,456 | 34.28 | 12.77 |
+| Brooklyn | 87,347 | 31.39 | 5.93 |
+| Unknown | 28,991 | 15.47 | 3.44 |
+| Bronx | 21,100 | 37.24 | 7.62 |
+| N/A | 1,614 | 32.29 | 10.75 |
+| Staten Island | 160 | 26.65 | 11.31 |
+| EWR | 77 | 26.77 | 12.09 |
+
+The most frequent pickup and drop-off borough combinations:
+
+| pickup_borough | dropoff_borough | nb_trips |
+|---|---|---:|
+| Manhattan | Manhattan | 7,863,549 |
+| Queens | Manhattan | 470,655 |
+| Manhattan | Queens | 246,218 |
+| Manhattan | Brooklyn | 173,022 |
+| Queens | Queens | 163,500 |
+| Queens | Brooklyn | 121,269 |
+| Brooklyn | Brooklyn | 44,265 |
+| Brooklyn | Manhattan | 29,947 |
+| Manhattan | Bronx | 25,461 |
+| Queens | N/A | 22,729 |
+
+A left anti join was used to find zones with no recorded pickup trips. Four zones were identified: Governor's Island/Ellis Island/Liberty Island (IDs 103 and 104), Arden Heights (ID 5), and Great Kills Park (ID 110).
+
+**Reading of the results:** Manhattan has the highest number of pickup trips by far. It also represents the most frequent origin and destination borough combination.
+
+#### Task 5 · Busiest routes (Spark SQL)
+
+Spark SQL was used to find the 10 busiest pickup-to-drop-off zone routes, considering only routes with at least 1,000 trips.
+
+| pickup_zone | dropoff_zone | trip_count | avg_duration_min |
+|---|---|---:|---:|
+| Upper East Side South | Upper East Side North | 64,070 | 7.16 |
+| Upper East Side North | Upper East Side South | 56,712 | 7.97 |
+| Upper East Side North | Upper East Side North | 44,842 | 4.83 |
+| Upper East Side South | Upper East Side South | 41,825 | 5.72 |
+| Midtown Center | Upper East Side South | 30,997 | 9.08 |
+| Lincoln Square East | Upper West Side South | 26,869 | 6.18 |
+| Upper East Side South | Midtown Center | 26,672 | 9.26 |
+| Upper West Side South | Lincoln Square East | 26,599 | 6.03 |
+| Midtown Center | Upper East Side North | 26,370 | 13.07 |
+| Upper West Side South | Upper West Side North | 25,554 | 5.12 |
+
+**Reading of the results:** The busiest routes are concentrated in Manhattan, especially between the Upper East Side zones. Most of the top routes connect nearby zones and have relatively short average trip durations.
+
+#### Task 6 · Time-based analysis and visualization
+
+The trips were grouped by pickup hour to study changes in taxi activity and average trip duration throughout the day.
+
+| Question | Answer |
+|---|---|
+| Busiest hour | 18:00 (6 PM), with 673,582 trips |
+| Least busy hour | 04:00 (4 AM), with 53,763 trips |
+| Longest average duration | 15:00 (3 PM), with 17.96 minutes |
+| Shortest average duration | 02:00 (2 AM), with 11.91 minutes |
+
+Two visualizations were created: a bar chart showing the number of trips by pickup hour, and a line chart showing the average trip duration by pickup hour.
+
+**Reading of the results:** The number of trips reaches its highest level at 6 PM and its lowest level at 4 AM. Average trip duration is longest at 3 PM and shortest at 2 AM. This suggests that traffic is generally slower during the afternoon and lighter during the night.
+
+
+
+
+

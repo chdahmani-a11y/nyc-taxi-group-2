@@ -143,4 +143,138 @@ Two visualizations were created: a bar chart showing the number of trips by pick
 
 
 
+---
 
+## Phase C: Advanced Analysis (Tasks 7-9)
+
+### Task 7 · Window Functions
+
+#### 7.1 Top 3 Pickup Zones per Borough
+
+Window functions were used to rank pickup zones within each borough according to the number of taxi trips. The top three zones for each borough were selected.
+
+| Borough | Pickup Zone | Location ID | Trips | Rank |
+|:---|:---|---:|---:|---:|
+| Bronx | Mott Haven/Port Morris | 168 | 1,785 | 1 |
+| Bronx | Co-Op City | 51 | 1,197 | 2 |
+| Bronx | East Concourse/Concourse Village | 69 | 1,133 | 3 |
+| Brooklyn | Downtown Brooklyn/MetroTech | 65 | 5,396 | 1 |
+| Brooklyn | Brooklyn Heights | 33 | 4,823 | 2 |
+| Brooklyn | Williamsburg (North Side) | 255 | 4,173 | 3 |
+| EWR | Newark Airport | 1 | 77 | 1 |
+| Manhattan | Midtown Center | 161 | 446,499 | 1 |
+| Manhattan | Upper East Side South | 237 | 433,516 | 2 |
+| Manhattan | Upper East Side North | 236 | 409,783 | 3 |
+| N/A | Outside of NYC | 265 | 1,614 | 1 |
+| Queens | JFK Airport | 132 | 415,297 | 1 |
+| Queens | LaGuardia Airport | 138 | 280,562 | 2 |
+| Queens | East Elmhurst | 70 | 36,873 | 3 |
+| Staten Island | Arrochar/Fort Wadsworth | 6 | 42 | 1 |
+| Staten Island | South Beach/Dongan Hills | 214 | 15 | 2 |
+| Staten Island | Bloomfield/Emerson Hill | 23 | 15 | 3 |
+| Unknown | N/A | 264 | 28,991 | 1 |
+
+**Reading of the results:**
+
+Manhattan and Queens have the highest pickup activity. Midtown Center is the busiest pickup zone in Manhattan, while JFK Airport leads in Queens. The results show a strong concentration of taxi pickups in major commercial and airport areas.
+
+#### 7.2 Daily Trips and 7-Day Moving Average
+
+A 7-day moving average was calculated to analyze daily taxi demand and identify variations in trip activity over time.
+
+| Indicator | Result |
+|:---|:---|
+| Highest number of daily trips | March 9, 2024 – 132,431 trips |
+| Lowest number of daily trips | January 7, 2024 – 65,698 trips |
+| Largest negative difference from the 7-day average | February 13, 2024 – approximately 29,471 fewer trips |
+| Largest positive difference from the 7-day average | February 14, 2024 – approximately 18,963 additional trips |
+
+The moving average helps smooth daily fluctuations and makes changes in taxi demand easier to identify.
+
+**Visualization: Daily Taxi Trips and 7-Day Moving Average**
+
+![Daily Taxi Trips and 7-Day Moving Average](figures/daily_trips_moving_average.png)
+
+**Reading of the results:**
+
+The results show fluctuations in daily taxi demand, with a general increase in activity from January to March. March 9 recorded the highest number of trips, while January 7 recorded the lowest. The moving average provides a clearer view of the overall trend.
+
+---
+
+### Task 8 · Performance Comparison: Parquet vs CSV
+
+The original Parquet dataset was converted into CSV format. Both formats were then tested using the same cleaning operations and Task 3 aggregations.
+
+The benchmark included:
+- Reading the dataset.
+- Applying the same data cleaning steps.
+- Aggregating trips by payment type.
+- Aggregating trips by day of the week.
+
+**Execution Time Comparison:**
+
+| File Format | Execution Time (seconds) |
+|:---|---:|
+| Parquet | 3.84 |
+| CSV | 74.65 |
+
+Both formats produced the same number of aggregation groups:
+- Payment type: 5 groups.
+- Day of the week: 7 groups.
+
+**Performance Analysis:**
+
+Parquet completed the operations in 3.84 seconds, while CSV required 74.65 seconds.
+
+Parquet was approximately 19.44 times faster than CSV, reducing execution time by approximately 94.86%.
+
+This difference is due to the columnar storage structure of Parquet, which allows Spark to read and process data more efficiently. In contrast, CSV is a text-based format that requires additional parsing and data type conversion.
+
+**Conclusion:**
+
+Parquet is significantly more efficient than CSV for large-scale data processing with Apache Spark.
+
+---
+
+### Task 9 · Busy Hours of Each Zone (Heatmap)
+
+A heatmap was created to analyze taxi pickup activity across different zones and hours of the day.
+
+The trip dataset was joined with the taxi zone lookup table using the pickup location ID. Trips were then grouped by borough, zone, and pickup hour, and the number of trips was calculated for each group.
+
+The heatmap represents:
+- **X-axis:** Pickup hour (0–23).
+- **Y-axis:** Borough and taxi zone.
+- **Color intensity:** Number of taxi trips. Darker and warmer colors indicate higher pickup activity.
+
+**Visualization: Busy Hours by Taxi Zone**
+
+![Busy Hours by Taxi Zone Heatmap](figures/busy_hours_by_zone_heatmap.png)
+
+**Reading of the results:**
+
+The heatmap shows that taxi demand is concentrated in Manhattan, where several zones have significantly higher pickup activity than other boroughs.
+
+Midtown East, Upper East Side South, and Kips Bay show particularly high pickup activity, especially during daytime and afternoon hours.
+
+Some Queens zones, such as Jackson Heights and LaGuardia Airport, also show noticeable taxi activity.
+
+In contrast, most zones in the Bronx, Brooklyn, and Staten Island have relatively lower pickup counts.
+
+**Conclusion:**
+
+Taxi demand varies according to both location and time of day, with a strong concentration of pickups in central Manhattan.
+
+---
+
+## Overall Conclusion (Tasks 1-9)
+
+This project analyzed NYC Yellow Taxi trips from January to March 2024 using Apache Spark.
+
+The analysis covered data cleaning, filtering, aggregation, joining taxi zone information, identifying the busiest routes, analyzing hourly and daily patterns, applying window functions, comparing Parquet and CSV performance, and visualizing busy hours across taxi zones.
+
+The results show that Manhattan is the main center of taxi activity, with demand varying throughout the day and across different zones.
+
+The performance comparison also demonstrated that Parquet is considerably faster than CSV for the tested Spark operations.
+
+Overall, Apache Spark provided an effective framework for processing and analyzing large-scale taxi trip data.
